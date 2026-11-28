@@ -1,0 +1,25 @@
+package com.expense.app.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+val Background = Color(0xFFF5F2EA)
+val SurfaceWhite = Color(0xFFFFFFFF)
+val PrimaryBlue = Color(0xFF477FC4)
+val DarkBlue = Color(0xFF3269B2)
+val PrimaryContainer = Color(0xFFDCE8F8)
+val OnPrimaryContainer = Color(0xFF163A63)
+val TextPrimary = Color(0xFF292D35)
+val TextSecondary = Color(0xFF77756F)
+val OutlineWarm = Color(0xFFD8D1C3)
+val OutlineVariantWarm = Color(0xFFE9E3D7)
+val SurfaceMuted = Color(0xFFF0ECE2)
+val SurfaceWarm = Color(0xFFFBF8F1)
+val BlueTint = Color(0xFFEDF3FB)
+val ChartTrack = Color(0xFFEDE8DD)
+val SuccessGreen = Color(0xFF4F7D5A)
+val SuccessContainer = Color(0xFFE4EFE6)
+val WarningAmber = Color(0xFFB07A2A)
+val WarningContainer = Color(0xFFF7ECD8)
+val ErrorRed = Color(0xFFB3524B)
+val ErrorContainer = Color(0xFFF7E4E2)
+val OnErrorContainer = Color(0xFF5A1D19)

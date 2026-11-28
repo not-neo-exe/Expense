@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="expense_background">#F5F2EA</color>
+    <color name="expense_surface">#FFFFFF</color>
+    <color name="expense_primary">#477FC4</color>
+    <color name="expense_primary_dark">#3269B2</color>
+    <color name="expense_text">#292D35</color>
+    <color name="expense_secondary_text">#77756F</color>
+</resources>

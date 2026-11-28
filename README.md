@@ -1,21 +1,118 @@
 # Expense
 
-Android expense tracker built with Kotlin, Jetpack Compose, Room, and MVVM.
+Expense is an offline Android app for recording daily personal spending and generating clear monthly reports that are easy to review or transfer to paper.
 
-## Features
+## Highlights
 
-- Offline-first expense tracking (no backend, no ads, no analytics)
-- Add/edit/delete expenses with amount (INR paise), description, category, payment method, and date
-- Home dashboard with monthly total, transaction count, category overview, and recent transactions
-- History with date grouping, search, month/category/payment filters, and sort
-- Reports with monthly summary, category/payment breakdowns, daily trend, month comparison
-- A4 PDF monthly report (preview/share/save), with repeated table headers and page breaks
-- CSV export (all transactions / month report context)
-- Local JSON backup and restore via Storage Access Framework
-- Category and payment method management
+- **Fast daily entry** - amount, description, category, payment method, and a date that defaults to today.
+- **Dashboard** - current month total, transaction count, daily average, category overview, and recent transactions.
+- **History** - date-grouped transactions with search, month/category/payment filters, sorting, edit, and delete.
+- **Reports** - monthly totals, category and payment breakdowns, daily trend, and previous-month comparison.
+- **Paper-friendly PDF** - A4 monthly report with summary, category/payment totals, full transaction table, repeated headers, and grand total.
+- **CSV export** - export transactions for spreadsheet use.
+- **Local backup/restore** - versioned JSON backup via Android Storage Access Framework.
+- **Private by default** - fully offline; no accounts, ads, analytics, or unnecessary internet permissions.
 
-## Notes
+## Tech Stack
 
-- Monetary values are stored as paise (`Long`) to avoid floating-point errors.
-- Room schema is exported to `app/schemas/`.
-- Backup format: versioned `expense-backup` JSON.
+- **Language**: Kotlin
+- **UI**: Jetpack Compose + Material 3
+- **Architecture**: MVVM
+- **Database**: Room (SQLite)
+- **Async**: Kotlin Coroutines + Flow
+- **Navigation**: Navigation Compose
+- **Build**: Gradle Kotlin DSL
+
+## Project Structure
+
+```text
+app/
+  src/main/java/com/expense/app/
+    backup/        Backup/restore models and manager
+    data/          Room database, DAOs, entities, preferences, repositories
+    di/            Manual dependency container
+    domain/        Domain models, repository interfaces, money/date utilities
+    export/        CSV export
+    pdf/           PDF report generation, pagination, preview/files
+    ui/            Compose screens, components, theme, navigation, ViewModels
+    util/          Document/file helpers
+  src/main/res/    Android resources
+  schemas/         Exported Room schemas
+```
+
+## Requirements
+
+- **JDK**: 17
+- **Android SDK**: Platform/API 34 installed
+- **Android Studio** (recommended) or a command-line Gradle installation
+- **Minimum device/AVD**: Android 8.0 (API 26)
+
+## Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/not-neo-exe/Expense.git
+cd Expense
+```
+
+### 2. Configure the Android SDK
+
+Create a `local.properties` file in the project root (this file is ignored by git):
+
+```properties
+sdk.dir=/path/to/your/android-sdk
+```
+
+Alternatively, set the `ANDROID_HOME` or `ANDROID_SDK_ROOT` environment variable to your Android SDK location.
+
+### 3. Build the debug APK
+
+If you have a Gradle installation available:
+
+```bash
+gradle :app:assembleDebug
+```
+
+You can also open the project in Android Studio and let it sync/build using the IDE-managed Gradle setup.
+
+The debug APK will be generated at:
+
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+### 4. Install on a device or emulator
+
+With a device/emulator connected and `adb` available:
+
+```bash
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+## Running Tests
+
+Unit tests are located under `app/src/test/`.
+
+```bash
+gradle :app:testDebugUnitTest
+```
+
+> Note: Running tests requires the test dependencies to be available in your Gradle cache/environment.
+
+## Data & Privacy
+
+- All data is stored locally on-device in Room/SQLite.
+- No internet permission is required for core functionality.
+- Money is stored internally as paise (`Long`) to avoid floating-point errors.
+- Category removal preserves historical expense snapshots so reports remain accurate.
+- Backups are versioned JSON files and are validated before restore.
+
+## Reports
+
+- **PDF**: Generates an A4 monthly report suitable for printing, including a complete transaction table and grand total.
+- **CSV**: Exports transaction data with safe escaping for spreadsheet compatibility.
+
+## License
+
+No license file is currently included in this repository.

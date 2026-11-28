@@ -19,9 +19,12 @@ local.properties
 captures/
 .externalNativeBuild/
 .cxx/
-*.apk
 *.aab
 *.dm
+
+# APKs: ignore build outputs, but allow root-level release APK
+*.apk
+!/*.apk
 
 # Logs
 *.log

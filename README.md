@@ -122,6 +122,10 @@ gradle :app:testDebugUnitTest
 - **PDF**: Generates an A4 monthly report suitable for printing, including a complete transaction table and grand total.
 - **CSV**: Exports transaction data with safe escaping for spreadsheet compatibility.
 
+## AI Disclaimer
+
+AI tools were used during the development of this project. All generated code and content should be reviewed before use in production or critical contexts.
+
 ## License
 
-No license file is currently included in this repository.
+This project is licensed under the [GNU General Public License v3.0](LICENSE).

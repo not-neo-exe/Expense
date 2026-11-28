@@ -124,7 +124,7 @@ gradle :app:testDebugUnitTest
 
 ## AI Disclaimer
 
-AI tools were used during the development of this project. All generated code and content should be reviewed before use in production or critical contexts.
+AI tools were used during the development of this project.
 
 ## License
 

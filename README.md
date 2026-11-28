@@ -47,16 +47,25 @@ app/
 - **Android Studio** (recommended) or a command-line Gradle installation
 - **Minimum device/AVD**: Android 8.0 (API 26)
 
-## Getting Started
+## Installation
 
-### 1. Clone the repository
+### Option 1: Normal way (download APK)
+
+1. Go to the [Releases](https://github.com/not-neo-exe/Expense/releases/latest) page.
+2. Download the latest `Expense-v*.apk` asset.
+3. On your Android device, open the APK and install it.  
+   You may need to allow installs from your browser or file manager (Android 8.0+ required).
+
+### Option 2: Build from source (developer way)
+
+#### 1. Clone the repository
 
 ```bash
 git clone https://github.com/not-neo-exe/Expense.git
 cd Expense
 ```
 
-### 2. Configure the Android SDK
+#### 2. Configure the Android SDK
 
 Create a `local.properties` file in the project root (this file is ignored by git):
 
@@ -66,7 +75,7 @@ sdk.dir=/path/to/your/android-sdk
 
 Alternatively, set the `ANDROID_HOME` or `ANDROID_SDK_ROOT` environment variable to your Android SDK location.
 
-### 3. Build the debug APK
+#### 3. Build the debug APK
 
 If you have a Gradle installation available:
 
@@ -82,7 +91,7 @@ The debug APK will be generated at:
 app/build/outputs/apk/debug/app-debug.apk
 ```
 
-### 4. Install on a device or emulator
+#### 4. Install on a device or emulator
 
 With a device/emulator connected and `adb` available:
 
